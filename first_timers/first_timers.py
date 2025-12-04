@@ -7,6 +7,7 @@ import tweepy
 import logging
 
 # Set up logging
+
 logging.basicConfig(filename='app.log', level=logging.INFO)
 
 
@@ -18,6 +19,7 @@ api = 'https://api.github.com/search/issues'
 FIRST_ISSUE_QUERY_URL = api + '?q=label:"{}"+is:issue+is:open&sort=updated&order=desc'
 
 # Logging helper function
+
 def log_info(message):
     logging.info(message)
 
@@ -96,16 +98,19 @@ def tweet_issues(issues, creds, debug=False):
     # conf = api.configuration()
 
     # url_len = conf['short_url_length_https']
+
     url_len = 30
     hashTags = u"#github"
 
     # 1 space with URL and 1 space before hashtags.
+
     allowed_title_len = MAX_TWEETS_LEN - (url_len + 1) - (len(hashTags) + 1)
 
     tweets = []
 
     for issue in issues:
         # Not encoding here because Twitter treats code points as 1 character.
+
         language_hashTags = ''
         title = issue['title']
 
@@ -128,6 +133,7 @@ def tweet_issues(issues, creds, debug=False):
 
         try:
             # Encoding here because .format will fail with Unicode characters.
+            
             tweet = '{title} {url} {tags}'.format(
                 title=title,
                 url=url,
